@@ -1,0 +1,22 @@
+{
+  "series_id": "CPIAUCSL",
+  "title": "Consumer Price Index for All Urban Consumers: All Items",
+  "units": "Index 1982-1984=100",
+  "frequency": "Monthly",
+  "seasonal_adjustment": "Seasonally Adjusted",
+  "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+  "observations": [
+    {"date": "2024-01-01", "value": "308.417"},
+    {"date": "2024-02-01", "value": "309.685"},
+    {"date": "2024-03-01", "value": "310.749"},
+    {"date": "2024-04-01", "value": "311.344"},
+    {"date": "2024-05-01", "value": "311.838"},
+    {"date": "2024-06-01", "value": "312.004"},
+    {"date": "2024-07-01", "value": "312.230"},
+    {"date": "2024-08-01", "value": "312.560"},
+    {"date": "2024-09-01", "value": "313.049"},
+    {"date": "2024-10-01", "value": "313.836"},
+    {"date": "2024-11-01", "value": "314.762"},
+    {"date": "2024-12-01", "value": "315.605"}
+  ]
+}

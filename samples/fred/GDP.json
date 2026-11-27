@@ -1,0 +1,22 @@
+{
+  "series_id": "GDP",
+  "title": "Gross Domestic Product",
+  "units": "Billions of Dollars",
+  "frequency": "Quarterly",
+  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+  "source_url": "https://fred.stlouisfed.org/series/GDP",
+  "observations": [
+    {"date": "2022-01-01", "value": "24739.4"},
+    {"date": "2022-04-01", "value": "25235.0"},
+    {"date": "2022-07-01", "value": "25697.3"},
+    {"date": "2022-10-01", "value": "26013.4"},
+    {"date": "2023-01-01", "value": "26487.6"},
+    {"date": "2023-04-01", "value": "26902.1"},
+    {"date": "2023-07-01", "value": "27462.0"},
+    {"date": "2023-10-01", "value": "27956.1"},
+    {"date": "2024-01-01", "value": "28422.4"},
+    {"date": "2024-04-01", "value": "28792.8"},
+    {"date": "2024-07-01", "value": "29179.1"},
+    {"date": "2024-10-01", "value": "29374.4"}
+  ]
+}

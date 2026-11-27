@@ -1,0 +1,56 @@
+# docbrain configuration. Copy to config/settings.toml and edit.
+# Every value below is also the built-in default, so the file is optional.
+
+[paths]
+data_dir = "data"     # SQLite brain, caches, raw snapshots
+vault_dir = "vault"   # generated Obsidian vault
+# db_path = "data/brain.db"
+
+[ingest]
+chunk_chars = 1200          # RAG chunk size (characters)
+chunk_overlap = 200         # overlap between consecutive chunks
+max_chars_per_doc = 400000  # truncate very long filings (10-Ks are 1-2 MB of text)
+max_docs_per_run = 200      # safety cap per crawler per run
+
+[http]
+user_agent = "docbrain/0.1 (local research assistant)"
+# SEC EDGAR requires a descriptive agent with contact details, e.g.
+# "Jane Doe research jane@example.com". Without it EDGAR may return 403.
+sec_user_agent = ""
+timeout = 30
+min_delay = 0.2             # seconds between requests to the same host
+
+[search]
+# hashing             -> zero-dependency deterministic vectors, works offline
+# sentence-transformers -> local neural embeddings (pip install sentence-transformers)
+# ollama              -> /api/embed against a local Ollama server
+embed_backend = "hashing"
+embed_model = "all-MiniLM-L6-v2"
+embed_dim = 512
+default_k = 8
+
+[llm]
+# extractive     -> no model needed; builds an answer from retrieved passages
+# ollama         -> local Ollama (/api/chat)
+# openai_compat  -> any local OpenAI-compatible server (llama.cpp, LM Studio, vLLM)
+backend = "extractive"
+model = "llama3.1:8b"
+base_url = "http://localhost:11434"
+temperature = 0.2
+num_ctx = 8192
+
+[extract]
+max_entities_per_doc = 40
+co_mention_window = 12       # top-N entities per doc used to build co-mention edges
+# Bare uppercase tokens are only treated as tickers when known. Add your watchlist.
+watchlist_tickers = [
+  "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "XOM", "CVX", "JPM",
+  "BAC", "GS", "AMD", "INTC", "AVGO", "CRM", "ORCL", "UNH", "LLY", "V",
+]
+
+[vault]
+# Folders inside the vault. Change if you want a different Obsidian layout.
+sources_dir = "01 Sources"
+entities_dir = "02 Entities"
+metrics_dir = "03 Metrics"
+maps_dir = "04 Maps"

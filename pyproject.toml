@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docbrain"
+version = "0.1.0"
+description = "Local-first document intelligence and knowledge graph for public filings and private research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "pypdf>=4.2",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.36", "plotly>=5.20", "networkx>=3.2"]
+embeddings = ["sentence-transformers>=2.7"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+docbrain = "docbrain.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docbrain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

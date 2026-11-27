@@ -1,0 +1,58 @@
+# Crawler configuration. Copy to config/crawlers.toml and edit.
+# Each [crawler.<name>] block is handed to that crawler as a plain dict.
+# `enabled = true` means `docbrain crawl --all` picks it up.
+
+[crawler.local_folder]
+enabled = true
+# Folders to ingest. Relative paths resolve against the project root.
+paths = ["samples/research", "samples/web"]
+extensions = [".md", ".markdown", ".txt", ".pdf", ".html", ".htm"]
+# Optional glob filters (substring match on the file path).
+include = []
+exclude = ["**/.obsidian/**", "**/node_modules/**", "**/.git/**"]
+default_kind = "note"        # used when a file has no `kind:` frontmatter
+tags = ["private"]
+
+[crawler.sec_edgar]
+enabled = true
+# Either a full-text query, a list of tickers, or both.
+query = "artificial intelligence risk"
+forms = ["10-K", "10-Q", "8-K"]
+tickers = ["AAPL", "XOM"]
+limit = 3
+start_date = ""              # YYYY-MM-DD, empty = EDGAR default window
+end_date = ""
+# Offline mode reads local HTML fixtures instead of hitting EDGAR. Useful for demos
+# and for testing without network access. Layout: samples/sec/*.htm[l]
+offline = true
+offline_dir = "samples/sec"
+
+[crawler.fred]
+enabled = true
+# Series IDs from https://fred.stlouisfed.org. Labels live in the crawler.
+series = ["GDP", "CPIAUCSL", "FEDFUNDS"]
+limit = 24                   # observations included in the note text
+offline = true               # read samples/fred/<SERIES>.json
+offline_dir = "samples/fred"
+# For live data set offline = false and provide a free FRED key, either here
+# or as FRED_API_KEY in .env (recommended: .env stays out of git).
+api_key = ""
+
+[crawler.earnings_transcripts]
+enabled = true
+# Folders of transcripts you already have, plus direct URLs you may fetch.
+paths = ["samples/transcripts"]
+urls = []
+
+[crawler.rss]
+enabled = false
+feeds = [
+  # "https://example.com/feed.xml",
+]
+limit = 10
+fetch_article = true         # download and clean the linked article, not just the summary
+
+# Add your own below. The name must match the crawler's `name` attribute.
+# [crawler.my_topic_crawler]
+# enabled = true
+# start_urls = ["https://example.com"]
